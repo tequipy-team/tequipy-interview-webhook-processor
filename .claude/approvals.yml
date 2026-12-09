@@ -1,0 +1,14 @@
+# .claude/approvals.yml
+version: 1
+mode: observe
+rules:
+  - purpose: "Feat PRs of 100+ lines need one person who is not an author. Claude approves the rest."
+    paths: ["**"]
+    verdict: { claude: comments, seats: [{ count: 1, from: [humans, "!pr/authors"] }] }
+    override:
+      - { if: "pr/diff_lines < 100", verdict: { claude: approves, seats: 0 } }
+      - { if: "repo/pr_type = other", verdict: { claude: approves, seats: 0 } }
+  - purpose: "A change to the review rules needs one person who is not an author."
+    paths: ["**/.claude/**"]
+    nested: inherit
+    verdict: { claude: comments, seats: [{ count: 1, from: [humans, "!pr/authors"] }] }

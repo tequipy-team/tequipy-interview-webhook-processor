@@ -1,0 +1,11 @@
+version: 1
+description: "Is this pull request a feature (feat) by its Conventional Commits title?"
+model: sonnet
+budget: { cost: 1 }
+prompt: |
+  Look only at the pull request title.
+  feat: the title starts with "feat:", "feat(<scope>):", "feat!:" or "feat(<scope>)!:".
+  other: any other title.
+  Do not judge the code. Answer from the title only.
+outputs:
+  type: { type: criteria, values: [feat, other] }
